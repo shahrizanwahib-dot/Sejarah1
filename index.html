@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Modul Pembelajaran Sejarah Melaka (oleh Cikgu Shahrizan)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+        }
+
+        .main-card {
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            border-radius: 1.5rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            transition: all 0.2s;
+            letter-spacing: 0.025em;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1d4ed8;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+        }
+
+        .btn-disabled {
+            background: #e2e8f0 !important;
+            color: #94a3b8 !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+        }
+
+        .overlay-full {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.90);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 1.75rem;
+            border-left: 6px solid #2563eb;
+            border-radius: 0 0.75rem 0.75rem 0;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        .highlight-hint {
+            background-color: #fde047;
+            color: #1e293b;
+            font-weight: 700;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+        }
+
+        #hintPopup, #langPopup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 200;
+            background: white;
+            padding: 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            width: 90%;
+            max-width: 550px;
+        }
+
+        .pledge-input {
+            font-family: inherit;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .pledge-input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 250px;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            background: #e2e8f0;
+            box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+        }
+
+        @media (min-width: 768px) {
+            .image-box { height: 320px; }
+            .info-box { font-size: 1.15rem; }
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-box:hover img {
+            transform: scale(1.02);
+        }
+
+        @keyframes slidePageIn {
+            0% { opacity: 0; transform: translateX(30px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .page-active {
+            animation: slidePageIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; margin: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb:active { background: #94a3b8; }
+        
+        input[type="radio"] {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            input[type="radio"] {
+                width: 1.75rem;
+                height: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" onkeydown="return globalKeyHandler(event);">
+
+    <div class="min-h-screen flex p-4 md:p-8 lg:p-12">
+        <div id="gameContainer" class="main-card m-auto max-w-4xl w-full p-6 md:p-10 lg:p-12 min-h-[700px] flex flex-col relative overflow-hidden">
+            
+            <!-- Hint Popup -->
+            <div id="hintPopup">
+                <div class="text-5xl mb-6">📢</div>
+                <h3 class="text-2xl font-bold mb-3 text-slate-800">Keperluan Bantuan</h3>
+                <p class="mb-6 text-slate-600 md:text-lg">Sila taip frasa pengesahan di bawah untuk melihat petunjuk jawapan.</p>
+                
+                <div class="bg-blue-50/50 p-6 rounded-xl mb-6 text-left border border-blue-100">
+                    <p id="targetPledge" class="text-base md:text-lg font-bold text-blue-900 mb-4 select-none text-center italic">Saya akan membaca teks ini dengan betul</p>
+                    <input type="text" id="pledgeInput" autocomplete="off" onpaste="return false" oninput="validateHintRequirement()" 
+                           class="w-full p-4 pledge-input rounded-xl text-center" placeholder="Taip ayat di atas semula...">
+                </div>
+
+                <p id="hintDelayMsg" class="mb-6 text-blue-600 font-bold text-sm md:text-base"></p>
+                <button id="hintConfirmBtn" onclick="activateHint()" class="btn-disabled w-full py-4 rounded-xl font-bold uppercase tracking-wider text-lg" disabled>Tunggu Sebentar...</button>
+            </div>
+
+            <!-- Language Popup -->
+            <div id="langPopup">
+                <div class="text-5xl mb-6">🌐</div>
+                <h3 class="text-2xl font-bold mb-3 text-slate-800">Pengesahan Dual Language</h3>
+                <p class="mb-6 text-slate-600 md:text-lg">Sila taip frasa di bawah untuk mengaktifkan terjemahan.<br><span class="italic text-blue-600 text-base">(Please type the phrase below to activate translation)</span></p>
+                
+                <div class="bg-blue-50/50 p-6 rounded-xl mb-6 text-left border border-blue-100">
+                    <p class="text-base md:text-lg font-bold text-blue-900 mb-1 select-none text-center">Saya perlukan bantuan</p>
+                    <p class="text-sm text-blue-600/70 text-center mb-4 italic">Translation: I need help</p>
+                    <input type="text" id="langPledgeInput" autocomplete="off" onpaste="return false" oninput="validateLangRequirement()" 
+                           class="w-full p-4 pledge-input rounded-xl text-center" placeholder="Taip di sini... (Type here...)">
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="closeLangPopup()" class="w-1/3 py-4 rounded-xl font-bold uppercase bg-slate-100 text-slate-600 hover:bg-slate-200 text-lg transition-colors">Batal</button>
+                    <button id="langConfirmBtn" onclick="activateLang()" class="btn-disabled w-2/3 py-4 rounded-xl font-bold uppercase text-lg transition-colors" disabled>Sahkan</button>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div id="quizHeader" class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 border-b border-slate-100 pb-6 gap-4">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-slate-800 tracking-tight">Modul Sejarah oleh Cikgu Shahrizan</h1>
+                    <p class="text-sm md:text-base text-slate-500 mt-1"><span id="pageType" class="font-bold text-blue-600">Nota</span> • Halaman <span id="currentNum" class="text-slate-700 font-semibold">1</span> / <span id="totalPages">30</span></p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                    <button onclick="toggleTeacherMode()" id="teacherModeBtn" class="px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl text-sm font-bold transition-all border border-slate-200">👨‍🏫 Mod Guru</button>
+                    <button onclick="toggleGlobalLang()" id="langToggleBtn" class="px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl text-sm font-bold transition-all border border-slate-200">🌐 Dual Language</button>
+                    <div class="ml-2 pl-5 border-l-2 border-slate-100">
+                        <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Skor Semasa</p>
+                        <div class="text-3xl md:text-4xl font-extrabold text-blue-600 leading-none" id="score">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div id="contentArea" class="flex-grow flex flex-col">
+                
+                <!-- Start Screen -->
+                <div id="startScreen" class="text-center py-8 md:py-16 my-auto flex flex-col items-center">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center text-5xl mb-6">🏛️</div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-slate-900 tracking-tight">Kesultanan Melayu Melaka</h2>
+                    <p class="mb-10 text-slate-600 md:text-xl max-w-2xl mx-auto leading-relaxed">Sila teliti fakta sejarah yang diberikan sebelum menjawab soalan penilaian. Modul interaktif ini mengandungi 15 soalan berasaskan KSSM.</p>
+                    
+                    <div class="w-full max-w-md mx-auto mb-10 text-left">
+                        <label class="block text-sm md:text-base font-bold text-slate-700 mb-3 ml-1">Nama Pelajar / Kumpulan:</label>
+                        <input type="text" id="studentNameInput" placeholder="Sila taip nama di sini..." class="w-full p-5 border-2 border-slate-200 rounded-xl focus:border-blue-500 outline-none transition-all text-center font-semibold text-slate-800 md:text-xl">
+                        <p id="nameError" class="text-red-500 text-sm mt-3 hidden text-center font-medium">Sila masukkan nama anda terlebih dahulu sebelum bermula.</p>
+                    </div>
+
+                    <button onclick="startQuiz()" class="btn-primary w-full max-w-md py-5 rounded-xl text-xl shadow-lg hover:shadow-xl hover:-translate-y-1 mb-10">Mulakan Pembelajaran</button>
+                    
+                    <div class="mt-auto pt-8 border-t border-slate-100 w-full">
+                        <button onclick="loginContext='dashboard'; showTeacherLogin()" class="px-6 py-3 text-slate-400 hover:text-blue-600 rounded-lg font-medium transition-colors text-sm flex items-center justify-center mx-auto gap-2">
+                            Akses Rekod Pendidik <span class="text-lg">🔒</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teacher Dashboard -->
+                <div id="teacherDashboard" class="hidden-section flex flex-col h-full text-left">
+                    <div class="flex justify-between items-center mb-8 border-b border-slate-100 pb-6">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800 flex items-center gap-3">👨‍🏫 Papan Pemuka Guru</h2>
+                        <button onclick="exitTeacherDashboard()" class="text-sm md:text-base font-bold text-slate-600 hover:text-red-600 bg-slate-100 hover:bg-red-50 px-5 py-2.5 rounded-xl transition-colors">Tutup</button>
+                    </div>
+                    
+                    <div class="flex gap-3 mb-6 bg-slate-100 p-2 rounded-2xl w-fit">
+                        <button id="tabRekod" onclick="switchTeacherTab('rekod')" class="px-6 py-3 bg-white text-blue-700 rounded-xl font-bold text-sm md:text-base shadow-sm transition-all">📊 Rekod Penilaian</button>
+                        <button id="tabSoalan" onclick="switchTeacherTab('soalan')" class="px-6 py-3 text-slate-600 rounded-xl font-bold text-sm md:text-base hover:bg-slate-200/50 transition-all">📝 Katalog Soalan</button>
+                    </div>
+
+                    <div id="viewRekod" class="flex-grow flex flex-col">
+                        <div class="flex-grow overflow-y-auto bg-white rounded-2xl border border-slate-200 relative max-h-[50vh] custom-scroll shadow-inner">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="sticky top-0 bg-slate-50 shadow-sm z-10">
+                                    <tr class="text-slate-500 text-xs md:text-sm uppercase tracking-wider">
+                                        <th class="p-5 font-bold border-b border-slate-200">Nama Pelajar</th>
+                                        <th class="p-5 font-bold border-b border-slate-200 text-center">Skor</th>
+                                        <th class="p-5 font-bold border-b border-slate-200 text-right">Tarikh & Masa</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentRecordsTable" class="text-slate-700 divide-y divide-slate-100 text-sm md:text-base"></tbody>
+                            </table>
+                            <div id="noDataMsg" class="text-center text-slate-400 py-20 hidden">
+                                <div class="text-6xl mb-4 opacity-50">📭</div>
+                                <p class="text-lg">Tiada rekod pelajar disimpan setakat ini.</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end">
+                            <button onclick="clearRecords()" class="px-6 py-3.5 bg-red-50 text-red-600 rounded-xl text-sm md:text-base font-bold hover:bg-red-100 hover:text-red-700 transition-colors border border-red-100">Kosongkan Rekod</button>
+                        </div>
+                    </div>
+
+                    <div id="viewSoalan" class="hidden-section flex-grow flex flex-col">
+                        <div class="flex-grow overflow-y-auto bg-slate-50 rounded-2xl border border-slate-200 p-4 md:p-6 max-h-[50vh] custom-scroll shadow-inner">
+                            <p class="text-sm md:text-base text-slate-500 mb-6 font-medium bg-blue-50/50 p-4 rounded-xl border border-blue-100">💡 Katalog penuh 15 soalan beserta jawapan rasmi yang disediakan oleh Cikgu Shahrizan.</p>
+                            <div id="questionsListContainer" class="flex flex-col gap-6"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fact Section -->
+                <div id="factSection" class="hidden-section flex flex-col h-full">
+                    <div class="image-box relative" id="factImage">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-white drop-shadow-md" id="factTopic"></h3>
+                        </div>
+                    </div>
+                    
+                    <div id="factText" class="info-box mb-8 text-slate-700"></div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 items-center justify-between mt-auto pt-4">
+                        <div id="timerDisplay" class="text-sm md:text-base font-bold text-blue-700 bg-blue-50/80 px-6 py-3 rounded-full border border-blue-200 w-full sm:w-auto text-center backdrop-blur-sm">Memuatkan masa...</div>
+                        <button id="goToQuestionBtn" onclick="showQuestion()" class="btn-primary btn-disabled w-full sm:w-auto px-10 py-4 rounded-xl uppercase text-sm md:text-base tracking-widest" disabled>Uji Minda ➔</button>
+                    </div>
+                </div>
+
+                <!-- Question Section -->
+                <div id="questionSection" class="hidden-section flex flex-col h-full">
+                    <button onclick="showFact()" class="text-slate-500 hover:text-blue-600 mb-6 md:mb-8 inline-flex items-center font-bold text-sm md:text-base transition-colors w-fit bg-slate-100 hover:bg-blue-50 px-4 py-2 rounded-lg">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        BACA SEMULA NOTA
+                    </button>
+                    
+                    <div class="bg-blue-50/30 p-6 md:p-8 rounded-2xl border border-blue-100 mb-6 md:mb-8">
+                        <h3 id="questionText" class="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 leading-snug md:leading-normal"></h3>
+                    </div>
+
+                    <div id="optionsArea" class="grid grid-cols-1 gap-4 mb-8"></div>
+                    
+                    <div class="mt-auto">
+                        <button id="submitBtn" onclick="checkAnswer()" class="btn-primary py-5 rounded-xl w-full text-lg md:text-xl shadow-lg hover:shadow-xl uppercase tracking-wider">Hantar Jawapan</button>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="hidden-section text-center py-10 md:py-20 my-auto flex flex-col items-center">
+                    <div class="w-32 h-32 bg-yellow-100 rounded-full flex items-center justify-center text-6xl mb-8">🏆</div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-slate-900 tracking-tight">Keputusan Penilaian</h2>
+                    <div class="bg-slate-50 border-2 border-slate-100 p-8 rounded-3xl mb-8 w-full max-w-sm">
+                        <p class="text-sm text-slate-500 font-bold uppercase tracking-widest mb-2">Skor Keseluruhan</p>
+                        <p class="text-6xl md:text-7xl font-black text-blue-600"><span id="finalScore">0</span><span class="text-3xl text-slate-400">/</span><span id="maxScoreTarget" class="text-4xl text-slate-400">15</span></p>
+                    </div>
+                    <p id="rankMsg" class="text-lg md:text-xl mb-10 text-slate-600 font-medium px-4"></p>
+                    <button onclick="location.reload()" class="bg-slate-900 hover:bg-slate-800 text-white px-12 py-5 rounded-xl font-bold text-lg md:text-xl shadow-xl hover:-translate-y-1 transition-all w-full max-w-sm">Kembali Ke Utama</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div id="videoOverlay" class="overlay-full">
+        <div class="text-center p-8 md:p-12 bg-white rounded-3xl max-w-md w-[90%] mx-4 shadow-2xl border-4 border-red-50">
+            <div class="w-24 h-24 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-5xl font-bold mx-auto mb-6">!</div>
+            <h2 class="text-slate-900 text-2xl md:text-3xl font-extrabold mb-4">Jawapan Kurang Tepat</h2>
+            <p class="text-slate-500 text-base md:text-lg mb-8 leading-relaxed">Jangan putus asa! Sila teliti semula nota fakta sejarah yang diberikan untuk mencari jawapan yang betul.</p>
+            <div class="bg-slate-50 py-3 px-6 rounded-xl mb-8 border border-slate-200 inline-block">
+                <p class="text-slate-700 font-bold text-xs md:text-sm uppercase tracking-widest">Percubaan Ke-<span id="failCount" class="text-red-500 text-lg">0</span></p>
+            </div>
+            <button onclick="closeOverlay()" class="btn-primary w-full py-4 rounded-xl uppercase tracking-widest font-bold text-sm md:text-base">Baca Semula Nota</button>
+        </div>
+    </div>
+
+    <!-- Teacher Login -->
+    <div id="teacherLoginOverlay" class="overlay-full">
+        <div class="bg-white p-8 md:p-10 rounded-3xl max-w-sm w-[90%] mx-4 text-center shadow-2xl">
+            <div class="text-5xl mb-6">🔐</div>
+            <h3 class="text-2xl font-bold mb-2 text-slate-800 tracking-tight">Akses Pendidik</h3>
+            <p class="text-sm md:text-base text-slate-500 mb-8">Sila masukkan kod laluan guru.</p>
+            
+            <input type="password" id="teacherPwdInput" class="w-full p-4 border-2 border-slate-200 rounded-xl mb-4 text-center text-3xl tracking-[0.5em] focus:border-blue-500 outline-none font-bold text-slate-700 placeholder:text-slate-300 placeholder:tracking-normal placeholder:font-normal" placeholder="KOD">
+            <p id="teacherError" class="text-red-500 text-sm md:text-base mb-6 hidden font-semibold bg-red-50 p-2 rounded-lg">Kod laluan tidak sah!</p>
+            
+            <div class="flex gap-3 mt-4">
+                <button onclick="hideTeacherLogin()" class="w-1/2 py-4 bg-slate-100 text-slate-600 rounded-xl font-bold hover:bg-slate-200 transition-colors">Batal</button>
+                <button onclick="verifyTeacher()" class="w-1/2 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg transition-colors">Sahkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                topic: "Sistem Pembesar Empat Lipatan",
+                topicEn: "Fourfold Chief System",
+                fact: "Pentadbiran Kesultanan Melayu Melaka yang mantap adalah berasaskan Sistem Pembesar Empat Lipatan. Sistem yang teratur ini meletakkan Sultan pada kedudukan tertinggi sebagai ketua kerajaan. Di bawah baginda, terdapat empat pembesar utama iaitu Bendahara, Penghulu Bendahari, Temenggung dan Laksamana. Setiap pembesar ini diberikan tugas yang khusus untuk memastikan kelancaran jentera pentadbiran negeri. Mereka juga diberikan kawasan pegangan sebagai sumber pendapatan dan tanda sokongan kepada sultan. Dalam struktur ini, {Temenggung memegang tanggungjawab utama dalam menjaga keselamatan di darat dan kota Melaka}. Beliau bertindak sebagai ketua polis dan penjara, sekaligus memastikan undang-undang dipatuhi oleh seluruh penduduk.",
+                factEn: "The solid administration of the Malacca Sultanate was based on the Fourfold Chief System. This organized system placed the Sultan at the highest position as the head of the government. Below him, there were four main chiefs: the Bendahara, Penghulu Bendahari, Temenggung, and Laksamana. Each of these chiefs was given specific duties to ensure the smooth running of the state's administrative machinery. They were also given holding areas (kawasan pegangan) as a source of income and a sign of support for the sultan. In this structure, {the Temenggung holds the main responsibility for maintaining security on land and in the city of Malacca}. He acted as the chief of police and prisons, thereby ensuring that laws were obeyed by all residents.",
+                question: "Antara pembesar berikut, siapakah yang dipertanggungjawabkan untuk menjaga keselamatan di daratan dan kota Melaka?",
+                questionEn: "Among the following chiefs, who is assigned to maintain security on land and the city of Malacca?",
+                type: "objective",
+                options: ["Bendahara", "Temenggung", "Laksamana", "Penghulu Bendahari"],
+                optionsEn: ["Prime Minister", "Chief of Security", "Admiral", "Chief Treasurer"],
+                answer: "Temenggung",
+                keywords: ["temenggung"],
+                img: "temenggung.jpg"
+            },
+            {
+                topic: "Kedaulatan Undang-undang",
+                topicEn: "Rule of Law",
+                fact: "Sistem perundangan yang tersusun merupakan antara kunci utama kejayaan Kesultanan Melayu Melaka. Undang-undang bertulis di Melaka terbahagi kepada dua naskhah utama, iaitu Hukum Kanun Melaka dan Undang-Undang Laut Melaka. Hukum Kanun Melaka mula digubal pada zaman pemerintahan Sultan Muzaffar Shah dan disusun secara teratur. Ia menjadi panduan rasmi dalam menjalankan pentadbiran dan menjatuhkan hukuman yang adil. Naskhah {Hukum Kanun Melaka mengandungi 44 fasal} yang memperincikan kuasa sultan serta peranan para pembesar. Selain itu, ia juga merangkumi aspek jenayah, kekeluargaan, dan ekonomi bagi menjamin ketenteraman negeri. Pelaksanaan undang-undang ini membuktikan bahawa Melaka mempunyai sebuah kerajaan yang berdaulat dan bertamadun tinggi.",
+                factEn: "A well-organized legal system was one of the main keys to the success of the Malacca Sultanate. Written laws in Malacca were divided into two main texts, namely the Malacca Digest (Hukum Kanun Melaka) and the Malacca Maritime Laws. The Malacca Digest was first drafted during the reign of Sultan Muzaffar Shah and organized systematically. It served as the official guide in carrying out administration and passing fair judgments. The text of the {Malacca Digest contains 44 clauses} detailing the sultan's powers and the roles of the chiefs. In addition, it also covers criminal, family, and economic aspects to ensure the state's tranquility. The implementation of this law proves that Malacca had a sovereign and highly civilized government.",
+                question: "Berapakah jumlah fasal yang terkandung di dalam naskhah Hukum Kanun Melaka?",
+                questionEn: "How many clauses are contained in the Malacca Digest?",
+                type: "subjektif",
+                answer: "44",
+                keywords: ["44", "empat puluh empat"],
+                img: "hukum-kanun.jpg"
+            },
+            {
+                topic: "Pengurusan Pelabuhan",
+                topicEn: "Port Management",
+                fact: "Pelabuhan Melaka telah berkembang pesat sebagai pusat perdagangan antarabangsa yang sangat sibuk. Bagi memastikan semua urusan perdagangan berjalan lancar, Kesultanan Melayu Melaka telah mewujudkan sistem pengurusan yang sangat teratur. Pelbagai jawatan khusus telah dibentuk di kawasan pelabuhan untuk mengelakkan sebarang kekeliruan. Antara jawatan yang paling penting ialah jawatan Syahbandar. {Jawatan Syahbandar diwujudkan untuk menguruskan hal ehwal perdagangan, pendaftaran kapal, dan mengurus kebajikan pedagang asing}. Terdapat empat orang Syahbandar yang dilantik bagi mewakili kumpulan pedagang dari pelbagai negara yang berbeza. Tugas mereka yang cekap telah berjaya menarik lebih ramai pedagang untuk terus berlabuh di Melaka.",
+                factEn: "The port of Malacca grew rapidly as a very busy international trade center. To ensure all trade affairs ran smoothly, the Malacca Sultanate created a very organized management system. Various specific positions were formed in the port area to avoid any confusion. Among the most important positions was the position of Syahbandar. {The position of Syahbandar was created to manage trade affairs, ship registration, and the welfare of foreign merchants}. There were four Syahbandars appointed to represent groups of merchants from various different countries. Their efficient duties successfully attracted more merchants to continue docking in Malacca.",
+                question: "Apakah jawatan pembesar yang berperanan mengurus urusan pendaftaran kapal dan pedagang asing di pelabuhan Melaka?",
+                questionEn: "What is the title of the chief responsible for managing ship registration and foreign merchants at the port of Malacca?",
+                type: "objective",
+                options: ["Laksamana", "Syahbandar", "Temenggung", "Bendahari"],
+                optionsEn: ["Admiral", "Harbour Master", "Chief of Security", "Treasurer"],
+                answer: "Syahbandar",
+                keywords: ["syahbandar"],
+                img: "syahbandar.jpg"
+            },
+            {
+                topic: "Hubungan Diplomatik",
+                topicEn: "Diplomatic Relations",
+                fact: "Kesultanan Melayu Melaka mengamalkan dasar luar yang pragmatik dan berpandangan jauh. Mereka menjalinkan hubungan diplomatik yang erat dengan pelbagai kuasa luar di rantau ini. Hubungan ini amat penting demi menjamin keselamatan, kestabilan, dan kelangsungan empayar Melaka. Melaka telah menghantar utusan persahabatan ke pelbagai negara termasuklah ke negara China. Sebagai balasannya, Laksamana Yin Qing dan Laksamana Cheng Ho telah diutuskan oleh Maharaja China ke Melaka. {Hubungan diplomatik dengan kerajaan China telah memberikan perlindungan kepada Melaka daripada ancaman serangan Siam}. Pengiktirafan daripada China ini juga telah menaikkan imej Melaka sebagai sebuah kerajaan yang kuat dan disegani.",
+                factEn: "The Malacca Sultanate practiced a pragmatic and forward-looking foreign policy. They established close diplomatic relations with various foreign powers in the region. These relations were crucial to ensure the security, stability, and survival of the Malacca empire. Malacca sent friendship envoys to various countries, including China. In return, Admiral Yin Qing and Admiral Zheng He were sent by the Emperor of China to Malacca. {Diplomatic relations with the Chinese government provided Malacca with protection from the threat of Siamese attacks}. This recognition from China also elevated Malacca's image as a strong and respected kingdom.",
+                question: "Negara manakah yang memberikan perlindungan kepada Kesultanan Melayu Melaka daripada ancaman kerajaan Siam?",
+                questionEn: "Which country provided the Malacca Sultanate with protection from the threat of the Siamese kingdom?",
+                type: "objective",
+                options: ["India", "Jawa", "China", "Ryukyu"],
+                optionsEn: ["India", "Java", "China", "Ryukyu"],
+                answer: "China",
+                keywords: ["china"],
+                img: "hubungan-china.jpg"
+            },
+            {
+                topic: "Agama Islam sebagai Agama Rasmi",
+                topicEn: "Islam as the Official Religion",
+                fact: "Perkembangan syiar Islam di Melaka bermula sejak awal pengasasannya dan terus berkembang pesat. Proses pengislaman ini berlaku melalui peranan aktif para pedagang Arab, India, dan Parsi. Selain itu, perkahwinan antara kerabat diraja Melaka dengan puteri dari kawasan Islam turut mempercepatkan proses ini. Apabila raja memeluk Islam, seluruh rakyat jelata turut mengikuti jejak langkah baginda. Agama Islam akhirnya telah diiktiraf sebagai agama rasmi Kesultanan Melayu Melaka pada zaman pemerintahan {Sultan Muzaffar Shah}. Selepas pengiktirafan itu, institusi agama seperti masjid dan madrasah dibina dengan meluas. Melaka seterusnya muncul sebagai pusat penyebaran agama Islam yang utama di Alam Melayu.",
+                factEn: "The spread of Islam in Malacca began since its early foundation and continued to grow rapidly. This Islamization process occurred through the active roles of Arab, Indian, and Persian merchants. Furthermore, marriages between Malaccan royals and princesses from Islamic regions also accelerated this process. When the king embraced Islam, all his subjects followed in his footsteps. Islam was finally recognized as the official religion of the Malacca Sultanate during the reign of {Sultan Muzaffar Shah}. After this recognition, religious institutions such as mosques and madrasahs were built extensively. Malacca subsequently emerged as the main center for the spread of Islam in the Malay World.",
+                question: "Siapakah sultan yang telah menjadikan agama Islam sebagai agama rasmi bagi Kesultanan Melayu Melaka?",
+                questionEn: "Who was the sultan that made Islam the official religion for the Malacca Sultanate?",
+                type: "subjektif",
+                answer: "Sultan Muzaffar Shah",
+                keywords: ["muzaffar", "muzafar", "muzaffar shah"],
+                img: "penyebaran-islam.jpg"
+            },
+            {
+                topic: "Peranan Bendahara",
+                topicEn: "Role of the Bendahara",
+                fact: "Bendahara merupakan individu yang memegang status paling tinggi dalam hierarki pembesar Melaka. Kedudukan beliau boleh disamakan seperti seorang Perdana Menteri pada masa kini. Beliau bertindak sebagai penasihat utama kepada sultan dalam segala urusan pentadbiran negeri. Selain itu, Bendahara juga memikul tanggungjawab sebagai ketua pentadbir dan ketua turus angkatan tentera. Pengaruh beliau sangat besar sehinggakan beliau turut bertindak sebagai ketua hakim untuk menyelesaikan pelbagai kes besar. Lebih penting lagi, Bendahara akan menjadi {pemangku sultan sekiranya sultan gering atau ke luar negara}. Kebijaksanaan tokoh seperti Bendahara Tun Perak telah membuktikan betapa pentingnya jawatan ini kepada kegemilangan empayar.",
+                factEn: "The Bendahara was the individual who held the highest status in the hierarchy of Malaccan chiefs. His position can be likened to that of a Prime Minister today. He acted as the main advisor to the sultan in all state administrative affairs. Additionally, the Bendahara also bore the responsibility as the chief administrator and the supreme commander of the armed forces. His influence was so great that he also acted as the chief judge to resolve various major cases. Most importantly, the Bendahara would become {the acting sultan if the sultan is ill or abroad}. The wisdom of figures like Bendahara Tun Perak proved how important this position was to the glory of the empire.",
+                question: "Apakah peranan utama Bendahara sekiranya Sultan Melaka sedang gering (sakit) atau berada di luar kawasan jajahan?",
+                questionEn: "What is the main role of the Bendahara if the Sultan of Malacca is ill or outside the colonized area?",
+                type: "objective",
+                options: ["Pemangku Sultan", "Ketua Agama", "Panglima Laut", "Hakim Diraja"],
+                optionsEn: ["Acting Sultan", "Religious Leader", "Naval Commander", "Royal Judge"],
+                answer: "Pemangku Sultan",
+                keywords: ["pemangku"],
+                img: "bendahara.jpg"
+            },
+            {
+                topic: "Faktor Kedudukan Geografi",
+                topicEn: "Geographical Factors",
+                fact: "Kedudukan geografi Melaka di pertengahan laluan perdagangan antara timur dan barat amat menguntungkan. Selat Melaka berfungsi sebagai jalan laut utama yang menghubungkan benua India dan negara China. Pelabuhan Melaka juga mempunyai bentuk muka bumi yang amat strategik dan terlindung daripada tiupan angin kencang. Keadaan perairan yang dalam dan tenang membolehkan kapal dagang berlabuh dengan selamat. Pedagang asing akan singgah di pelabuhan Melaka sambil {menunggu peralihan angin monsun} sebelum mereka meneruskan pelayaran. Angin Monsun Barat Daya dan Angin Monsun Timur Laut sangat mempengaruhi jadual pelayaran kapal pada zaman tersebut. Kelebihan semula jadi ini telah menjadikan Melaka sebagai pelabuhan persinggahan yang paling popular di dunia.",
+                factEn: "Malacca's geographical position in the middle of the trade route between the east and west was highly advantageous. The Strait of Malacca served as the main sea route connecting the Indian subcontinent and China. The port of Malacca also had a very strategic topography and was sheltered from strong winds. The deep and calm waters allowed merchant ships to dock safely. Foreign merchants would stop at the Malacca port while {waiting for the monsoon wind transition} before they continued their voyage. The Southwest Monsoon and Northeast Monsoon winds strongly influenced the sailing schedules of ships during that era. This natural advantage made Malacca the most popular transit port in the world.",
+                question: "Pedagang asing berlabuh dengan selamat di Melaka untuk menunggu pertukaran apa sebelum meneruskan pelayaran mereka?",
+                questionEn: "Foreign merchants dock safely in Malacca to wait for the change of what before continuing their voyage?",
+                type: "subjektif",
+                answer: "Angin Monsun",
+                keywords: ["angin", "monsun", "angin monsun"],
+                img: "angin-monsun.jpg"
+            },
+            {
+                topic: "Bahasa Komunikasi",
+                topicEn: "Language of Communication",
+                fact: "Pelabuhan Melaka sentiasa dipenuhi dengan para pedagang yang datang dari seluruh pelosok dunia. Kepelbagaian bangsa dan budaya ini memerlukan satu bahasa perantaraan yang mudah difahami oleh semua pihak. Tanpa bahasa perantaraan, urusan jual beli dan tawar-menawar pasti akan menghadapi kesukaran yang besar. Oleh itu, {Bahasa Melayu telah digunakan secara meluas sebagai lingua franca} (bahasa perantaraan) di pelabuhan. Bahasa ini dipilih kerana sifatnya yang mudah dipelajari dan telah lama digunakan dalam masyarakat maritim tempatan. Pedagang Arab, Cina, India, dan Eropah kesemuanya mempelajari dan menggunakan bahasa ini dalam urusan harian mereka. Keadaan ini turut mengangkat martabat Bahasa Melayu sebagai bahasa antarabangsa pada zaman tersebut.",
+                factEn: "The port of Malacca was always filled with merchants coming from all corners of the world. This diversity of races and cultures required an intermediary language easily understood by all parties. Without an intermediary language, buying, selling, and bargaining affairs would certainly face great difficulties. Therefore, {the Malay language was widely used as a lingua franca} (intermediary language) at the port. This language was chosen because of its easy-to-learn nature and had long been used in the local maritime community. Arab, Chinese, Indian, and European merchants all learned and used this language in their daily affairs. This situation also elevated the status of the Malay language as an international language during that era.",
+                question: "Apakah bahasa yang digunakan sebagai 'lingua franca' atau bahasa perantaraan utama di pelabuhan Kesultanan Melayu Melaka?",
+                questionEn: "What language was used as a 'lingua franca' or the main intermediary language at the port of the Malacca Sultanate?",
+                type: "objective",
+                options: ["Bahasa Arab", "Bahasa Cina", "Bahasa Melayu", "Bahasa Kawi"],
+                optionsEn: ["Arabic", "Chinese", "Malay", "Kawi"],
+                answer: "Bahasa Melayu",
+                keywords: ["melayu"],
+                img: "lingua-franca.jpg"
+            },
+            {
+                topic: "Sistem Mata Wang",
+                topicEn: "Currency System",
+                fact: "Pada peringkat awal pengasasannya, sistem perdagangan di Melaka banyak bergantung kepada kaedah Sistem Barter. Sistem tukar barang ini bagaimanapun menjadi agak rumit apabila skala perdagangan semakin membesar. Seiring dengan kepesatan ekonomi, sistem barter secara beransur-ansur digantikan dengan penggunaan mata wang. Pemerintah Melaka telah memperkenalkan mata wang yang lebih sistematik untuk memudahkan urusan jual beli. Antara mata wang yang paling terkenal ialah {mata wang timah yang dikenali sebagai calains}. Mata wang ini telah menjadi medium pertukaran utama dan digunakan secara meluas di seluruh pasar Melaka. Selain timah, mata wang emas dan perak dari luar negara juga diterima pakai di pelabuhan ini.",
+                factEn: "In the early stages of its foundation, the trading system in Malacca heavily relied on the Barter System method. However, this goods exchange system became quite complicated as the scale of trade grew larger. In tandem with economic growth, the barter system was gradually replaced by the use of currency. The rulers of Malacca introduced a more systematic currency to facilitate buying and selling transactions. Among the most famous currencies was {tin currency known as calains}. This currency became the main medium of exchange and was widely used throughout the Malacca market. In addition to tin, gold and silver currencies from abroad were also accepted at this port.",
+                question: "Apakah nama yang dipanggil untuk merujuk kepada mata wang kepingan timah yang digunakan dalam perdagangan di Melaka?",
+                questionEn: "What is the name used to refer to the tin piece currency used in trade in Malacca?",
+                type: "subjektif",
+                answer: "Calains",
+                keywords: ["calains", "calain"],
+                img: "mata-wang-timah.jpg"
+            },
+            {
+                topic: "Peranan Laksamana",
+                topicEn: "Role of the Admiral",
+                fact: "Keselamatan perairan adalah kunci utama kepada kelangsungan sesebuah empayar maritim seperti Melaka. Tanggungjawab besar ini telah digalas oleh seorang pembesar yang bergelar Laksamana. Laksamana merupakan pahlawan laut yang amat digeruni dan mengetuai seluruh angkatan tentera laut Melaka. Beliau memastikan laluan perdagangan di Selat Melaka sentiasa bebas daripada ancaman lanun. Selain peranan ketenteraan, Laksamana juga turut diberikan tugas penting dalam bidang diplomasi antarabangsa. Beliau sering dipertanggungjawabkan untuk {mengetuai utusan rasmi diraja ke luar negara} bagi pihak sultan. Tokoh seperti Laksamana Hang Tuah telah membuktikan kehebatan jawatan ini dalam menjaga kedaulatan Melaka.",
+                factEn: "Maritime security was the main key to the survival of a maritime empire like Malacca. This heavy responsibility was shouldered by a chief titled the Laksamana. The Laksamana was a highly feared sea warrior who led the entire Malaccan navy. He ensured that the trade routes in the Strait of Malacca were always free from pirate threats. Besides military roles, the Laksamana was also given important duties in international diplomacy. He was often tasked to {lead official royal envoys abroad} on behalf of the sultan. Figures like Laksamana Hang Tuah proved the greatness of this position in protecting Malacca's sovereignty.",
+                question: "Selain menjaga keselamatan laut, apakah satu lagi tugas penting yang dipegang oleh seorang Laksamana di peringkat antarabangsa?",
+                questionEn: "Besides maintaining sea security, what is another important duty held by an Admiral internationally?",
+                type: "subjektif",
+                answer: "Mengetuai utusan rasmi",
+                keywords: ["mengetuai utusan", "utusan", "wakil diraja", "rombongan"],
+                img: "laksamana.jpg"
+            },
+            {
+                topic: "Kemudahan Pelabuhan Melaka",
+                topicEn: "Malacca Port Facilities",
+                fact: "Pelabuhan Melaka berjaya menarik kedatangan pedagang asing kerana ia menawarkan kemudahan yang sangat lengkap. Kerajaan Melaka sentiasa memastikan infrastruktur pelabuhan berada dalam keadaan yang terbaik. Pemerintah telah membina tempat membaiki kapal yang rosak bagi kemudahan para pelayar. Selain itu, bekalan air bersih dan makanan yang mencukupi turut disediakan untuk keperluan anak kapal. Bagi melindungi keselamatan harta benda, pihak pengurusan pelabuhan telah menyediakan tempat simpanan khas. Mereka membina {gudang bawah tanah untuk membolehkan pedagang menyimpan barang dagangan secara selamat}. Kemudahan ini amat penting bagi melindungi barang bernilai daripada risiko kecurian dan kebakaran.",
+                factEn: "The port of Malacca successfully attracted the arrival of foreign merchants because it offered very comprehensive facilities. The Malaccan government always ensured the port infrastructure was in the best condition. The rulers built repair sites for damaged ships for the convenience of sailors. Additionally, adequate clean water and food supplies were also provided for the crew's needs. To protect the security of property, the port management provided special storage areas. They built {underground warehouses to allow merchants to safely store merchandise}. This facility was crucial to protect valuable items from the risks of theft and fire.",
+                question: "Apakah kemudahan yang dibina oleh pemerintah Melaka untuk memastikan barang dagangan para pedagang asing dapat disimpan dengan selamat?",
+                questionEn: "What facility was built by the ruler of Malacca to ensure the merchandise of foreign merchants could be stored safely?",
+                type: "objective",
+                options: ["Asrama pedagang", "Gudang bawah tanah", "Bilik kebal istana", "Perkampungan khas"],
+                optionsEn: ["Merchant hostels", "Underground warehouses", "Palace vault", "Special villages"],
+                answer: "Gudang bawah tanah",
+                keywords: ["gudang"],
+                img: "gudang-pelabuhan.jpg"
+            },
+            {
+                topic: "Sistem Timbang dan Sukat",
+                topicEn: "Weighing and Measuring System",
+                fact: "Kejujuran dalam urusan perniagaan merupakan prinsip penting yang ditekankan oleh pentadbiran Kesultanan Melayu Melaka. Bagi mengelakkan sebarang unsur penipuan, kerajaan telah menetapkan satu sistem timbangan dan sukatan yang seragam. Syahbandar dipertanggungjawabkan untuk memantau sistem ini agar sentiasa dipatuhi oleh semua pihak. Unit ukuran seperti kepul, leng, kal, cupak, dan gantang digunakan untuk menyukat hasil pertanian. Sementara itu, untuk menimbang barang-barang berharga seperti emas, perak, dan rempah ratus, alat yang berbeza diperlukan. Oleh sebab itu, {alat penimbang yang dipanggil dacing} telah digunakan secara meluas di pelabuhan. Ketegasan dalam sistem ini telah meningkatkan keyakinan pelabur asing untuk terus berniaga di Melaka.",
+                factEn: "Honesty in business dealings was an important principle emphasized by the administration of the Malacca Sultanate. To prevent any elements of fraud, the government established a uniform weighing and measuring system. The Syahbandar was tasked with monitoring this system so that it was always obeyed by all parties. Measurement units such as kepul, leng, kal, cupak, and gantang were used to measure agricultural produce. Meanwhile, to weigh valuable items such as gold, silver, and spices, a different tool was needed. Therefore, {a weighing tool called dacing (scales)} was widely used at the port. Firmness in this system increased the confidence of foreign investors to continue trading in Malacca.",
+                question: "Apakah nama alat penimbang utama yang digunakan oleh para pedagang di Melaka untuk menimbang barang berharga seperti emas?",
+                questionEn: "What is the name of the main weighing tool used by merchants in Malacca to weigh valuable items such as gold?",
+                type: "subjektif",
+                answer: "Dacing",
+                keywords: ["dacing", "kati"],
+                img: "alat-penimbang.jpg"
+            },
+            {
+                topic: "Peranan Orang Laut",
+                topicEn: "Role of Orang Laut",
+                fact: "Keamanan dan kemakmuran Kesultanan Melayu Melaka tidak hanya bergantung kepada para pembesar semata-mata. Masyarakat maritim tempatan yang dikenali sebagai Orang Laut merupakan tulang belakang kepada kekuatan maritim empayar ini. Mereka merupakan penduduk peribumi yang mendiami kawasan kepulauan dan pesisir pantai di sekitar Selat Melaka. Orang Laut amat mahir dalam ilmu pelayaran serta mengetahui segala selok-belok lautan dengan mendalam. Atas kemahiran luar biasa ini, mereka telah diiktiraf oleh sultan dan diberikan peranan yang sangat penting. Mereka sangat setia dan sanggup berkorban dengan {berperanan sebagai tentera laut bagi mengawal perairan Melaka}. Rondaan mereka berjaya menghapuskan ancaman lanun, lantas memastikan keselamatan kapal dagang terjamin.",
+                factEn: "The peace and prosperity of the Malacca Sultanate did not solely depend on the chiefs alone. The local maritime community known as Orang Laut was the backbone of this empire's maritime strength. They were indigenous people inhabiting the island areas and coastlines around the Strait of Malacca. The Orang Laut were highly skilled in navigation and knew all the intricacies of the ocean deeply. Because of this extraordinary skill, they were recognized by the sultan and given a very important role. They were extremely loyal and willing to sacrifice by {serving as the navy to guard the waters of Malacca}. Their patrols successfully eliminated pirate threats, thus ensuring the safety of merchant ships.",
+                question: "Siapakah kumpulan peribumi yang mahir dengan lautan dan telah dilantik sebagai tentera laut untuk mengawal keselamatan perairan Melaka?",
+                questionEn: "Who is the indigenous group skilled with the ocean and appointed as the navy to guard the security of Malacca's waters?",
+                type: "subjektif",
+                answer: "Orang Laut",
+                keywords: ["orang laut", "orang selat"],
+                img: "orang-laut.jpg"
+            },
+            {
+                topic: "Tugas Penghulu Bendahari",
+                topicEn: "Duties of Penghulu Bendahari",
+                fact: "Kekuatan sesebuah empayar amat bergantung kepada kelestarian sistem kewangannya. Dalam struktur Sistem Pembesar Empat Lipatan, urusan kewangan ini diketuai oleh seorang Penghulu Bendahari. Jawatan ini merupakan antara jawatan yang paling berkuasa kerana ia melibatkan pengurusan harta negara. Beliau adalah individu yang bertanggungjawab sepenuhnya dalam menguruskan perbendaharaan dan kekayaan kerajaan Melaka. Semua Syahbandar dan pemungut cukai diwajibkan untuk melaporkan kutipan kepada beliau. Secara khususnya, {tugas utamanya ialah memungut hasil serta ufti} daripada kawasan pelabuhan dan wilayah taklukan Melaka. Beliau juga merupakan ketua kepada segala bendahari, ketua urusetia istana, dan penjaga segala hamba raja.",
+                factEn: "The strength of an empire relies heavily on the sustainability of its financial system. In the structure of the Fourfold Chief System, financial affairs were headed by a Penghulu Bendahari. This position was among the most powerful as it involved the management of state wealth. He was the individual fully responsible for managing the treasury and wealth of the Malaccan government. All Syahbandars and tax collectors were required to report their collections to him. Specifically, {his main duty was to collect revenue and tribute} from the port areas and Malacca's conquered territories. He was also the head of all treasurers, the chief of the palace secretariat, and the keeper of all royal slaves.",
+                question: "Apakah tugas utama yang dipertanggungjawabkan ke atas seorang Penghulu Bendahari dalam Kesultanan Melayu Melaka?",
+                questionEn: "What was the main duty entrusted to a Penghulu Bendahari in the Malacca Sultanate?",
+                type: "objective",
+                options: ["Mengetuai angkatan tentera", "Menjaga hal ehwal agama", "Memungut hasil dan ufti", "Menggubal undang-undang"],
+                optionsEn: ["Leading the armed forces", "Managing religious affairs", "Collecting revenue and tribute", "Drafting laws"],
+                answer: "Memungut hasil dan ufti",
+                keywords: ["memungut hasil", "hasil", "ufti"],
+                img: "penghulu-bendahari.jpg"
+            },
+            {
+                topic: "Kejatuhan Empayar Melaka",
+                topicEn: "The Fall of the Malacca Empire",
+                fact: "Zaman kegemilangan Kesultanan Melayu Melaka akhirnya menemui titik noktah pada awal abad ke-16. Kelemahan tampuk kepimpinan Sultan Mahmud Shah telah menyebabkan jentera pentadbiran menjadi goyah. Selain itu, masalah perpecahan dalaman dan perebutan kuasa dalam kalangan pembesar telah memburukkan lagi keadaan. Kelemahan ini telah disedari dan membuka ruang yang luas kepada pencerobohan kuasa Barat, khususnya Portugis. Pada tahun 1509, pihak Portugis telah datang ke Melaka namun matlamat sebenar mereka adalah untuk menguasai perdagangan rempah. Kemuncaknya, pada tahun 1511, {Kota Melaka telah berjaya ditawan oleh tentera Portugis yang diketuai oleh Alfonso de Albuquerque}. Kejatuhan ini menandakan berakhirnya sebuah empayar Melayu yang agung di Nusantara.",
+                factEn: "The golden age of the Malacca Sultanate finally came to an end in the early 16th century. The weakness of Sultan Mahmud Shah's leadership caused the administrative machinery to become unstable. Furthermore, internal division problems and power struggles among the chiefs worsened the situation. These weaknesses were noticed and opened wide opportunities for Western power invasions, specifically the Portuguese. In 1509, the Portuguese came to Malacca, but their true goal was to monopolize the spice trade. Ultimately, in 1511, {the City of Malacca was successfully conquered by the Portuguese army led by Alfonso de Albuquerque}. This fall marked the end of a great Malay empire in the Archipelago.",
+                question: "Siapakah nama jeneral atau ketua angkatan tentera Portugis yang telah mengetuai serangan dan berjaya menawan Melaka pada tahun 1511?",
+                questionEn: "What is the name of the Portuguese general or army leader who led the attack and successfully conquered Malacca in 1511?",
+                type: "objective",
+                options: ["Vasco da Gama", "Alfonso de Albuquerque", "Ferdinand Magellan", "Diego Lopez de Sequeira"],
+                optionsEn: ["Vasco da Gama", "Alfonso de Albuquerque", "Ferdinand Magellan", "Diego Lopez de Sequeira"],
+                answer: "Alfonso de Albuquerque",
+                keywords: ["alfonso", "albuquerque"],
+                img: "kejatuhan-melaka.jpg"
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let wrongAttempts = 0;
+        let timerSecs = 5;
+        let countdown;
+        let hintActive = false;
+        let totalHintRequests = 0; 
+        let isHintTimerRunning = false;
+        let showEnglish = false;
+        let studentName = "";
+        
+        let isTeacherMode = false;
+        let loginContext = 'dashboard';
+
+        function toggleGlobalLang() {
+            if (!showEnglish) {
+                document.getElementById('langPopup').style.display = 'block';
+                document.getElementById('langPledgeInput').value = '';
+                validateLangRequirement(); 
+            } else {
+                showEnglish = false;
+                updateLangUI();
+            }
+        }
+
+        function closeLangPopup() {
+            document.getElementById('langPopup').style.display = 'none';
+        }
+
+        function validateLangRequirement() {
+            const input = document.getElementById('langPledgeInput').value.toLowerCase().trim();
+            const confirmBtn = document.getElementById('langConfirmBtn');
+            
+            if (input === "saya perlukan bantuan") {
+                confirmBtn.classList.remove('btn-disabled');
+                confirmBtn.classList.add('bg-blue-600', 'text-white');
+                confirmBtn.disabled = false;
+            } else {
+                confirmBtn.classList.add('btn-disabled');
+                confirmBtn.classList.remove('bg-blue-600', 'text-white');
+                confirmBtn.disabled = true;
+            }
+        }
+
+        function activateLang() {
+            closeLangPopup();
+            showEnglish = true;
+            updateLangUI();
+        }
+
+        function updateLangUI() {
+            const btn = document.getElementById('langToggleBtn');
+            btn.innerHTML = showEnglish ? "🌐 Dual Language (Aktif)" : "🌐 Dual Language";
+            btn.classList.toggle('bg-blue-100', showEnglish);
+            btn.classList.toggle('text-blue-700', showEnglish);
+            btn.classList.toggle('border-blue-300', showEnglish);
+            
+            if (!document.getElementById('factSection').classList.contains('hidden-section')) {
+                renderFactContent();
+            } else if (!document.getElementById('questionSection').classList.contains('hidden-section')) {
+                renderQuestionContent();
+            }
+        }
+
+        function globalKeyHandler(e) {
+            if (e.ctrlKey || e.key === "PrintScreen") return false;
+            
+            const teacherOverlay = document.getElementById('teacherLoginOverlay');
+            if (teacherOverlay && teacherOverlay.style.display === 'flex') {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyTeacher();
+                    return;
+                }
+            }
+
+            const errorOverlay = document.getElementById('videoOverlay');
+            if (errorOverlay.style.display === 'flex') {
+                if (e.key === 'Enter') {
+                    e.preventDefault(); 
+                    closeOverlay();     
+                    return;             
+                }
+            }
+
+            if (document.getElementById('questionSection').offsetParent !== null) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkAnswer();
+                }
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentNameInput').value.trim();
+            if(!nameInput) {
+                document.getElementById('nameError').classList.remove('hidden');
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('nameError').classList.add('hidden');
+            document.getElementById('startScreen').classList.add('hidden-section');
+            showFact();
+        }
+
+        function showFact() {
+            const data = quizData[currentIndex];
+            const factSec = document.getElementById('factSection');
+            
+            document.getElementById('questionSection').classList.add('hidden-section');
+            factSec.classList.remove('hidden-section');
+            
+            factSec.classList.remove('page-active');
+            void factSec.offsetWidth; 
+            factSec.classList.add('page-active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('hintPopup').style.display = 'none';
+
+            document.getElementById('pageType').innerText = "Nota";
+            document.getElementById('pageType').className = "font-bold text-blue-600 uppercase tracking-widest text-[10px] md:text-xs";
+            document.getElementById('currentNum').innerText = (currentIndex * 2) + 1;
+            document.getElementById('totalPages').innerText = quizData.length * 2;
+
+            const imgBox = document.getElementById('factImage');
+            
+            let imgHTML = `<img src="${data.img}" alt="${data.topic}" onerror="this.src='https://via.placeholder.com/800x400?text=${encodeURIComponent(data.topic)}'">`;
+            imgHTML += `<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 md:p-8"><h3 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white drop-shadow-lg" id="factTopic"></h3></div>`;
+            
+            imgBox.innerHTML = imgHTML;
+
+            renderFactContent();
+            
+            const btn = document.getElementById('goToQuestionBtn');
+            
+            if (isTeacherMode) {
+                clearInterval(countdown);
+                document.getElementById('timerDisplay').innerText = "Mod Guru (Aktif)";
+                btn.classList.remove('btn-disabled');
+                btn.disabled = false;
+            } else {
+                btn.classList.add('btn-disabled');
+                btn.disabled = true;
+
+                timerSecs = wrongAttempts > 0 ? 10 : 5; 
+                document.getElementById('timerDisplay').innerText = `Kaji nota (${timerSecs}s)`;
+
+                clearInterval(countdown);
+                countdown = setInterval(() => {
+                    timerSecs--;
+                    if (timerSecs <= 0) {
+                        clearInterval(countdown);
+                        document.getElementById('timerDisplay').innerText = "Nota sedia diuji.";
+                        btn.classList.remove('btn-disabled');
+                        btn.disabled = false;
+                    } else {
+                        document.getElementById('timerDisplay').innerText = `Kaji nota (${timerSecs}s)`;
+                    }
+                }, 1000);
+
+                if (wrongAttempts >= 3 && !hintActive) {
+                    showHintPopup();
+                }
+            }
+        }
+
+        function showHintPopup() {
+            const popup = document.getElementById('hintPopup');
+            const confirmBtn = document.getElementById('hintConfirmBtn');
+            const delayMsg = document.getElementById('hintDelayMsg');
+            const pledgeInput = document.getElementById('pledgeInput');
+            
+            popup.style.display = 'block';
+            pledgeInput.value = "";
+            confirmBtn.classList.add('btn-disabled');
+            confirmBtn.disabled = true;
+            confirmBtn.innerText = "PENALTI MASA...";
+            
+            if (!isHintTimerRunning) {
+                isHintTimerRunning = true;
+                totalHintRequests++;
+                
+                let wait = 10; 
+                
+                const hTimer = setInterval(() => {
+                    delayMsg.innerText = `Memproses bantuan: Sila tunggu ${wait} saat`;
+                    wait--;
+                    if(wait < 0) {
+                        clearInterval(hTimer);
+                        isHintTimerRunning = false;
+                        delayMsg.innerText = "Masa tamat. Sila lengkapkan frasa pengesahan.";
+                        validateHintRequirement(); 
+                    }
+                }, 1000);
+            }
+        }
+
+        function validateHintRequirement() {
+            const target = "saya akan membaca teks ini dengan betul";
+            // Abaikan huruf besar/kecil (toLowerCase) dan buang ruang kosong di hujung/awal (trim)
+            const input = document.getElementById('pledgeInput').value.toLowerCase().trim();
+            const confirmBtn = document.getElementById('hintConfirmBtn');
+            
+            if (input === target && !isHintTimerRunning) {
+                confirmBtn.classList.remove('btn-disabled');
+                confirmBtn.classList.add('bg-blue-600', 'text-white');
+                confirmBtn.disabled = false;
+                confirmBtn.innerText = "PAPARKAN PETUNJUK";
+            } else {
+                confirmBtn.classList.add('btn-disabled');
+                confirmBtn.disabled = true;
+                if (!isHintTimerRunning) confirmBtn.innerText = "TAIP FRASA DENGAN TEPAT";
+            }
+        }
+
+        function renderFactContent() {
+            const data = quizData[currentIndex];
+            document.getElementById('factTopic').innerText = data.topic + (showEnglish ? ` / ${data.topicEn}` : "");
+
+            let textMs = data.fact;
+            let textEn = data.factEn;
+            
+            if (hintActive) {
+                textMs = textMs.replace(/\{([^}]+)\}/, '<span class="highlight-hint">$1</span>');
+                textEn = textEn.replace(/\{([^}]+)\}/, '<span class="highlight-hint">$1</span>');
+            }
+            textMs = textMs.replace(/\{|\}/g, "");
+            textEn = textEn.replace(/\{|\}/g, "");
+
+            let finalText = `<p class="mb-4">${textMs}</p>`;
+            if (showEnglish) {
+                finalText += `<p class="mt-6 pt-6 border-t border-slate-200 text-blue-800/80 italic text-base md:text-lg">${textEn}</p>`;
+            }
+            document.getElementById('factText').innerHTML = finalText;
+        }
+
+        function activateHint() {
+            hintActive = true;
+            showFact(); 
+        }
+
+        function showQuestion() {
+            const data = quizData[currentIndex];
+            const qSec = document.getElementById('questionSection');
+            
+            document.getElementById('factSection').classList.add('hidden-section');
+            qSec.classList.remove('hidden-section');
+            
+            qSec.classList.remove('page-active');
+            void qSec.offsetWidth; 
+            qSec.classList.add('page-active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('pageType').innerText = "Latihan";
+            document.getElementById('pageType').className = "font-bold text-amber-600 uppercase tracking-widest text-[10px] md:text-xs";
+            document.getElementById('currentNum').innerText = (currentIndex * 2) + 2;
+
+            renderQuestionContent();
+        }
+
+        function renderQuestionContent() {
+            const data = quizData[currentIndex];
+            let qText = data.question;
+            if (showEnglish) {
+                qText += `<br><span class="text-base md:text-xl text-blue-700/80 italic font-medium mt-4 inline-block">${data.questionEn}</span>`;
+            }
+            document.getElementById('questionText').innerHTML = qText;
+
+            const area = document.getElementById('optionsArea');
+            area.innerHTML = '';
+
+            if (data.type === "objective") {
+                data.options.forEach((opt, i) => {
+                    let optLabel = opt;
+                    if (showEnglish && data.optionsEn) {
+                        optLabel += ` <span class="text-sm md:text-base text-slate-500 italic ml-2 font-normal">(${data.optionsEn[i]})</span>`;
+                    }
+                    const div = document.createElement('div');
+                    div.innerHTML = `
+                        <label class="flex items-center p-5 md:p-6 border-2 border-slate-100 rounded-2xl cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition-all">
+                            <input type="radio" name="qOption" value="${opt}" class="accent-blue-600 flex-shrink-0">
+                            <span class="ml-5 text-slate-800 font-semibold md:text-lg">${optLabel}</span>
+                        </label>
+                    `;
+                    area.appendChild(div);
+                });
+            } else {
+                const input = document.createElement('textarea');
+                input.id = "subjectiveInput";
+                input.placeholder = showEnglish ? "Taip jawapan pendek di sini... (Type your short answer here...)" : "Taip jawapan pendek di sini...";
+                input.className = "w-full p-6 border-2 border-slate-200 rounded-2xl bg-white text-lg md:text-xl font-medium focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all";
+                input.rows = 2;
+                area.appendChild(input);
+            }
+
+            if (isTeacherMode) {
+                const teacherDiv = document.createElement('div');
+                teacherDiv.className = "mt-6 flex flex-col sm:flex-row items-center gap-4 p-6 bg-amber-50 rounded-2xl border border-amber-200 animate-[slidePageIn_0.3s_ease-in-out]";
+                teacherDiv.innerHTML = `
+                    <div class="flex-grow w-full text-left">
+                        <p class="text-xs md:text-sm font-bold text-amber-800 uppercase mb-2 tracking-widest">Akses Guru: Jawapan Sebenar</p>
+                        <p class="text-xl md:text-2xl text-amber-900 font-black">${data.answer}</p>
+                    </div>
+                    <button onclick="skipQuestionTeacher()" class="w-full sm:w-auto px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold shadow-md transition-colors whitespace-nowrap flex items-center justify-center gap-3 text-lg">
+                        Langkau <span>⏩</span>
+                    </button>
+                `;
+                area.appendChild(teacherDiv);
+            }
+        }
+
+        function checkAnswer() {
+            const data = quizData[currentIndex];
+            let isCorrect = false;
+
+            if (data.type === "objective") {
+                const selected = document.querySelector('input[name="qOption"]:checked');
+                if (!selected) return;
+                isCorrect = (selected.value === data.answer);
+            } else {
+                const val = document.getElementById('subjectiveInput').value.toLowerCase();
+                if (val.trim().length < 1) return;
+                isCorrect = data.keywords.some(k => val.includes(k.toLowerCase()));
+            }
+
+            if (isCorrect) {
+                processCorrectAnswer();
+            } else {
+                wrongAttempts++;
+                showWrongOverlay();
+            }
+        }
+
+        function processCorrectAnswer() {
+            score++;
+            document.getElementById('score').innerText = score;
+            currentIndex++;
+            wrongAttempts = 0; 
+            hintActive = false;
+            if (currentIndex < quizData.length) showFact();
+            else showResult();
+        }
+
+        function skipQuestionTeacher() {
+            processCorrectAnswer();
+        }
+
+        function showWrongOverlay() {
+            document.getElementById('failCount').innerText = wrongAttempts;
+            document.getElementById('videoOverlay').style.display = 'flex';
+        }
+
+        function closeOverlay() {
+            document.getElementById('videoOverlay').style.display = 'none';
+            showFact();
+        }
+
+        function showResult() {
+            document.getElementById('questionSection').classList.add('hidden-section');
+            document.getElementById('resultSection').classList.remove('hidden-section');
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('maxScoreTarget').innerText = quizData.length;
+            
+            const passingScore = Math.ceil(quizData.length * 0.7);
+            document.getElementById('rankMsg').innerText = score >= passingScore ? "Syabas! Anda telah berjaya menguasai topik ini." : "Prestasi sederhana. Anda disarankan untuk mengulangi modul ini.";
+
+            try {
+                if(studentName && !isTeacherMode) {
+                    const records = JSON.parse(localStorage.getItem('sejarahQuizRecords') || '[]');
+                    records.push({
+                        name: studentName,
+                        score: score,
+                        total: quizData.length,
+                        date: new Date().toLocaleString('ms-MY')
+                    });
+                    localStorage.setItem('sejarahQuizRecords', JSON.stringify(records));
+                }
+            } catch(e) { console.error("Ralat menyimpan rekod", e); }
+        }
+
+        function toggleTeacherMode() {
+            if (isTeacherMode) {
+                isTeacherMode = false;
+                const btn = document.getElementById('teacherModeBtn');
+                btn.className = "px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl text-sm font-bold transition-all border border-slate-200";
+                btn.innerText = "👨‍🏫 Mod Guru";
+                
+                if (!document.getElementById('questionSection').classList.contains('hidden-section')) {
+                    renderQuestionContent();
+                } else if (!document.getElementById('factSection').classList.contains('hidden-section')) {
+                    showFact(); 
+                }
+            } else {
+                loginContext = 'in-quiz';
+                showTeacherLogin();
+            }
+        }
+
+        function showTeacherLogin() {
+            document.getElementById('teacherPwdInput').value = '';
+            document.getElementById('teacherError').classList.add('hidden');
+            document.getElementById('teacherLoginOverlay').style.display = 'flex';
+            setTimeout(() => document.getElementById('teacherPwdInput').focus(), 100);
+        }
+
+        function hideTeacherLogin() {
+            document.getElementById('teacherLoginOverlay').style.display = 'none';
+        }
+
+        function verifyTeacher() {
+            const pwd = document.getElementById('teacherPwdInput').value;
+            if (pwd === "987") {
+                hideTeacherLogin();
+                
+                if (loginContext === 'dashboard') {
+                    document.getElementById('startScreen').classList.add('hidden-section');
+                    document.getElementById('teacherDashboard').classList.remove('hidden-section');
+                    
+                    switchTeacherTab('rekod'); 
+                    renderTeacherData();
+                    renderQuestionsList();
+                } else if (loginContext === 'in-quiz') {
+                    isTeacherMode = true;
+                    const btn = document.getElementById('teacherModeBtn');
+                    btn.className = "px-4 py-2.5 bg-amber-100 text-amber-800 rounded-xl text-sm font-bold transition-all border border-amber-300";
+                    btn.innerText = "👨‍🏫 Guru (Aktif)";
+                    
+                    if (!document.getElementById('factSection').classList.contains('hidden-section')) {
+                        clearInterval(countdown);
+                        document.getElementById('timerDisplay').innerText = "Mod Guru (Aktif)";
+                        const nxtBtn = document.getElementById('goToQuestionBtn');
+                        nxtBtn.classList.remove('btn-disabled');
+                        nxtBtn.disabled = false;
+                    } else if (!document.getElementById('questionSection').classList.contains('hidden-section')) {
+                        renderQuestionContent();
+                    }
+                }
+            } else {
+                document.getElementById('teacherError').classList.remove('hidden');
+            }
+        }
+
+        function exitTeacherDashboard() {
+            document.getElementById('teacherDashboard').classList.add('hidden-section');
+            document.getElementById('startScreen').classList.remove('hidden-section');
+        }
+
+        function switchTeacherTab(tabName) {
+            const btnRekod = document.getElementById('tabRekod');
+            const btnSoalan = document.getElementById('tabSoalan');
+            const viewRekod = document.getElementById('viewRekod');
+            const viewSoalan = document.getElementById('viewSoalan');
+
+            if (tabName === 'rekod') {
+                btnRekod.className = "px-6 py-3 bg-white text-blue-700 rounded-xl font-bold text-sm md:text-base shadow-sm transition-all";
+                btnSoalan.className = "px-6 py-3 text-slate-600 rounded-xl font-bold text-sm md:text-base hover:bg-slate-200/50 transition-all";
+                viewRekod.classList.remove('hidden-section');
+                viewSoalan.classList.add('hidden-section');
+            } else {
+                btnSoalan.className = "px-6 py-3 bg-white text-blue-700 rounded-xl font-bold text-sm md:text-base shadow-sm transition-all";
+                btnRekod.className = "px-6 py-3 text-slate-600 rounded-xl font-bold text-sm md:text-base hover:bg-slate-200/50 transition-all";
+                viewSoalan.classList.remove('hidden-section');
+                viewRekod.classList.add('hidden-section');
+            }
+        }
+
+        function renderTeacherData() {
+            const tbody = document.getElementById('studentRecordsTable');
+            const noDataMsg = document.getElementById('noDataMsg');
+            tbody.innerHTML = '';
+            
+            let records = [];
+            try {
+                records = JSON.parse(localStorage.getItem('sejarahQuizRecords') || '[]');
+            } catch(e) {}
+
+            if (records.length === 0) {
+                noDataMsg.classList.remove('hidden');
+            } else {
+                noDataMsg.classList.add('hidden');
+                records.reverse().forEach(rec => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-colors";
+                    
+                    const isPass = rec.score >= Math.ceil(rec.total * 0.7);
+                    const scoreColor = isPass ? 'text-green-600' : 'text-red-500';
+                    const icon = isPass ? '✅' : '⚠️';
+
+                    tr.innerHTML = `
+                        <td class="p-5 font-bold text-slate-800 border-b border-slate-100">${rec.name}</td>
+                        <td class="p-5 text-center font-black ${scoreColor} text-lg border-b border-slate-100">${icon} ${rec.score} / ${rec.total}</td>
+                        <td class="p-5 text-right text-sm text-slate-500 font-medium border-b border-slate-100">${rec.date}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        function clearRecords() {
+            if(confirm("Adakah anda pasti mahu memadam semua rekod pelajar? Tindakan ini tidak boleh dipulihkan.")) {
+                localStorage.removeItem('sejarahQuizRecords');
+                renderTeacherData();
+            }
+        }
+
+        function renderQuestionsList() {
+            const container = document.getElementById('questionsListContainer');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, index) => {
+                let optionsHTML = '';
+                if (q.type === 'objective') {
+                    optionsHTML = `<ul class="list-disc ml-6 mt-4 text-slate-600 space-y-1">` + 
+                        q.options.map(o => `<li>${o}</li>`).join('') + 
+                        `</ul>`;
+                } else {
+                    optionsHTML = `<p class="text-slate-500 mt-4 italic font-medium">(Bentuk Format: Soalan Subjektif Pendek)</p>`;
+                }
+
+                container.innerHTML += `
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-4 border-b border-slate-100 pb-4">
+                            <span class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-black text-lg flex-shrink-0">${index + 1}</span>
+                            <h4 class="font-extrabold text-slate-800 text-lg md:text-xl">${q.topic}</h4>
+                        </div>
+                        <p class="text-slate-800 font-medium md:text-lg leading-relaxed">${q.question}</p>
+                        ${optionsHTML}
+                        <div class="mt-6 p-4 bg-green-50/80 border border-green-200 rounded-xl flex items-start md:items-center gap-3">
+                            <span class="text-2xl mt-1 md:mt-0">🎯</span>
+                            <div>
+                                <p class="text-[10px] md:text-xs text-green-700 font-bold uppercase tracking-widest mb-1">Skema Jawapan Tepat</p>
+                                <p class="text-green-900 font-extrabold text-lg">${q.answer}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
